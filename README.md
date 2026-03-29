@@ -1,4 +1,4 @@
-# Monitoreo de Envíos API
+# 🛩️ Monitoreo de Envíos API
 
 API REST construida con Flask para gestionar y consultar envíos, incluyendo:
 
@@ -6,7 +6,7 @@ API REST construida con Flask para gestionar y consultar envíos, incluyendo:
 - Operaciones públicas de tracking.
 - Sincronización de estados desde un proveedor externo simulado.
 
-## Tecnologías
+## 🛠️Tecnologías
 
 - Python
 - Flask
@@ -15,7 +15,7 @@ API REST construida con Flask para gestionar y consultar envíos, incluyendo:
 - Flask-JWT-Extended
 - SQLite
 
-## Estructura del proyecto
+## 📝 Estructura del proyecto
 
 ```text
 .
@@ -30,7 +30,7 @@ API REST construida con Flask para gestionar y consultar envíos, incluyendo:
 └── requirements.txt
 ```
 
-## Requisitos
+## 😎 Requisitos
 
 - Python 3.12.13 recomendado
 - Entorno virtual (recomendado)
@@ -139,5 +139,3 @@ El mock externo define tracking de ejemplo en `external_mock.py`:
 
 Definir licencia del proyecto (por ejemplo, MIT) según tus necesidades.
 
-
-- `Maria Fernanda`
