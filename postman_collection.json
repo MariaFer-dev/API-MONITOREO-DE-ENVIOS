@@ -1,0 +1,222 @@
+{
+  "info": {
+    "name": "Logistics Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Crear Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Juan Pérez\",\n    \"correo\": \"juan@example.com\",\n    \"telefono\": \"123456789\",\n    \"empresa\": \"Empresa X\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/clientes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "clientes"]
+            }
+          }
+        },
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/clientes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "clientes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transportistas",
+      "item": [
+        {
+          "name": "Registrar Transportista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"DHL\",\n    \"tipo_servicio\": \"Express\",\n    \"pais\": \"Colombia\",\n    \"endpoint_api\": \"https://api.dhl.com/track\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/proveedores",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "proveedores"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Envíos",
+      "item": [
+        {
+          "name": "Registrar Envío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tracking_number\": \"TRK123456\",\n    \"cliente_id\": 1,\n    \"transportista_id\": 1,\n    \"origen\": \"Bogotá\",\n    \"destino\": \"Medellín\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/envios",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "envios"]
+            }
+          }
+        },
+        {
+          "name": "Consultar Envío por Tracking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/envios/TRK123456",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "envios", "TRK123456"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sincronización Externa",
+      "item": [
+        {
+          "name": "Sincronizar Tracking",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:5000/api/sync/TRK123456",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "sync", "TRK123456"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "APIs Públicas",
+      "item": [
+        {
+          "name": "Consultar Estado Público",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/public/tracking/TRK123456",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "public", "tracking", "TRK123456"]
+            }
+          }
+        },
+        {
+          "name": "Consultar Historial Público",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/public/tracking/TRK123456/history",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "public", "tracking", "TRK123456", "history"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
